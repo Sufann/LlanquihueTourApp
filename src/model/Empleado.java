@@ -50,6 +50,15 @@ public class Empleado extends Persona {
     }
 
     @Override
+    public String mostrarResumen() {
+        return "[Empleado] " + getNombre()
+                + " | RUT: " + getRut()
+                + " | Cargo: " + cargo
+                + " | Sueldo: $" + sueldo
+                + " | Ingreso: " + anioIngreso;
+    }
+
+    @Override
     public String toString() {
         return super.toString()
                 + " | Cargo: " + cargo

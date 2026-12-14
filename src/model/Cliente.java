@@ -42,6 +42,14 @@ public class Cliente extends Persona {
     }
 
     @Override
+    public String mostrarResumen() {
+        return "[Cliente] " + getNombre()
+                + " | RUT: " + getRut()
+                + " | Viajes: " + viajesRealizados
+                + " | Categoria: " + categoria;
+    }
+
+    @Override
     public String toString() {
         return super.toString()
                 + " | Viajes: " + viajesRealizados

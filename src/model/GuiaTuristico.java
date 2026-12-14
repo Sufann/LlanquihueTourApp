@@ -33,9 +33,22 @@ public class GuiaTuristico extends Empleado {
         this.certificacion = certificacion;
     }
 
+    // Revisa si el guia maneja mas de un idioma
+    public boolean esMultilingue() {
+        return idiomas != null && idiomas.contains(",");
+    }
+
     @Override
     public String getTipo() {
         return "Guia Turistico";
+    }
+
+    @Override
+    public String mostrarResumen() {
+        return "[Guia Turistico] " + getNombre()
+                + " | RUT: " + getRut()
+                + " | Idiomas: " + idiomas
+                + " | Certificacion: " + certificacion;
     }
 
     @Override

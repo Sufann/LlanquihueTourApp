@@ -1,8 +1,8 @@
 package model;
 
 // Clase base para las personas vinculadas a la agencia
-// Usa composición con Rut y Direccion
-public class Persona {
+// Usa composicion con Rut y Direccion e implementa Registrable
+public class Persona implements Registrable {
 
     private Rut rut;
     private String nombre;
@@ -66,6 +66,14 @@ public class Persona {
 
     public String getTipo() {
         return "Proveedor / Contacto";
+    }
+
+    @Override
+    public String mostrarResumen() {
+        return "[" + getTipo() + "] " + nombre
+                + " | RUT: " + rut
+                + " | Comuna: " + (direccion != null ? direccion.getComuna() : "Sin comuna")
+                + " | Email: " + email;
     }
 
     @Override
