@@ -1,20 +1,27 @@
 # LlanquihueTourApp
 
 ## Descripcion
-Aplicacion de escritorio en Java (Swing) para la agencia Llanquihue Tour (Region de Los Lagos). Permite gestionar distintas entidades de la agencia (guias turisticos, empleados, clientes, colaboradores externos y vehiculos) en una misma coleccion (`ArrayList<Registrable>`), diferenciando cada tipo con `instanceof` y operando desde una ventana grafica.
+Prototipo en Java (Swing) para la agencia Llanquihue Tour (Region de Los Lagos). Carga datos desde archivos `.txt` (`resources/personas.txt` y `resources/paquetes.txt`), organiza las entidades en colecciones (`ArrayList<Registrable>` y `HashMap<String, Reserva>`), aplica herencia, composicion, interfaces, sobrecarga y diferenciacion por tipo con `instanceof`, y permite registrar entidades, crear reservas y buscar o filtrar desde una ventana grafica.
 
 ## Paquetes, clases e interfaces
 - `model`:
-  - `Registrable` (interfaz con el metodo `mostrarResumen()`)
+  - `Registrable` (interfaz comun con el metodo `mostrarResumen()`)
   - `Persona` (clase base con composicion de `Rut` y `Direccion`)
   - `Empleado`, `GuiaTuristico`, `Cliente`, `ColaboradorExterno` (subclases de `Persona`)
   - `Vehiculo` (implementa `Registrable` de forma independiente)
-- `data`: `GestorEntidades` (coleccion `ArrayList<Registrable>`, carga inicial, listado y reporte con `instanceof`)
-- `ui`: `VentanaPrincipal` (interfaz grafica con `JFrame` y formularios en `JOptionPane`) y `Main` (clase principal)
-- `util`: `RutInvalidoException` (validacion de formato del RUT)
+  - `PaqueteTuristico` (implementa `Registrable`, con sobrecarga de constructor y guia responsable)
+  - `Reserva` (implementa `Registrable`, con composicion de `Cliente` y `PaqueteTuristico`, y sobrecarga de `calcularTotal`)
+- `data`: `GestorEntidades` (`ArrayList<Registrable>`, `HashMap<String, Reserva>`, carga inicial, busqueda, filtrado y reporte con `instanceof`)
+- `ui`: `VentanaPrincipal` (interfaz grafica en Swing) y `Main` (clase principal)
+- `util`: `LectorArchivos` (lectura de `personas.txt` y `paquetes.txt`) y `RutInvalidoException` (validacion del formato de RUT)
+- `resources`: `personas.txt` y `paquetes.txt` (datos de prueba separados por `;`)
 
-## Como ejecutar
-1. Abrir el proyecto en IntelliJ IDEA o NetBeans (JDK 17 o superior).
-2. Verificar que la carpeta `src` este marcada como carpeta de fuentes.
-3. Abrir `src/ui/Main.java` y ejecutar el metodo `main`.
-4. Usar los botones de la ventana para agregar guias o vehiculos, ver el resumen o ejecutar el analisis con `instanceof`.
+## Como clonar y ejecutar
+1. Clonar el repositorio:
+   ```bash
+   git clone https://github.com/Sufann/LlanquihueTourApp.git
+   ```
+2. Abrir la carpeta `LlanquihueTourApp` en IntelliJ IDEA o NetBeans (JDK 17 o superior).
+3. Verificar que `src` este marcada como carpeta de fuentes y que el directorio de trabajo sea la raiz del proyecto (para leer `resources/`).
+4. Abrir `src/ui/Main.java` y ejecutar el metodo `main`.
+5. Usar los botones de la ventana para agregar guias o vehiculos, crear reservas, buscar/filtrar, ver el resumen o ejecutar el analisis con `instanceof`.
